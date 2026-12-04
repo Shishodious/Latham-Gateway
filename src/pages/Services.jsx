@@ -13,6 +13,7 @@ import {
   Weight,
 } from 'lucide-react';
 import { client, urlFor } from '../sanityClient';
+import { serviceSlug } from '../data/serviceDetails';
 
 // Map icon name strings (from Sanity) to lucide-react components
 const ICON_MAP = {
@@ -87,7 +88,8 @@ function ServiceCard({ title, description, icon, image, index }) {
   const isLeftColumn = index % 2 === 0;
 
   return (
-    <article
+    <Link
+      to={`/services/${serviceSlug(title)}`}
       className="group relative flex overflow-hidden rounded-[20px] border border-[#e8e2dc] bg-white shadow-[0_10px_30px_rgba(17,75,83,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(17,75,83,0.12)] min-h-[160px]"
     >
       <div
@@ -116,7 +118,7 @@ function ServiceCard({ title, description, icon, image, index }) {
           />
         </div>
       </div>
-    </article>
+    </Link>
   );
 }
 

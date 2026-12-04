@@ -18,7 +18,7 @@ export default function Navbar() {
   ];
 
   return (
-    <div className="absolute top-5 left-0 right-0 z-[100] flex justify-center px-5 pointer-events-none">
+    <div data-intro-hide="top" className="absolute top-5 left-0 right-0 z-[100] flex justify-center px-5 pointer-events-none">
       <nav className="flex justify-between items-center w-full max-w-[1100px] bg-white/60 backdrop-blur-md border border-white/30 px-3 sm:px-4 md:px-6 py-2.5 sm:py-3 rounded-full shadow-sm pointer-events-auto gap-2 sm:gap-3 md:gap-4">
         <Link to="/" className="flex items-center gap-2 font-semibold text-brand-teal text-[1.1rem]">
           <ShieldPlus size={24} className="fill-brand-teal text-brand-teal" />
