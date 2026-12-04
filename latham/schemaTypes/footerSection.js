@@ -43,7 +43,7 @@ export default {
       name: 'copyrightText',
       title: 'Copyright Text',
       type: 'string',
-      // e.g. "© 2026 Lathium Gateway. All Rights Reserved."
+      // e.g. "© 2026 Latham Gateway. All Rights Reserved."
     },
 
   ],

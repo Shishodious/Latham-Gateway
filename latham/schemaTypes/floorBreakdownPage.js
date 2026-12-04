@@ -147,7 +147,7 @@ export default {
       type: 'object',
       fields: [
         { name: 'heading', title: 'Heading', type: 'string' },       // "Inside"
-        { name: 'headingAccent', title: 'Heading Accent (Teal)', type: 'string' }, // "Lathum Gateway"
+        { name: 'headingAccent', title: 'Heading Accent (Teal)', type: 'string' }, // "Latham Gateway"
         { name: 'tourLabel', title: 'Tour Link Label', type: 'string' },
         { name: 'tourHref', title: 'Tour Link Href', type: 'string' },
         {

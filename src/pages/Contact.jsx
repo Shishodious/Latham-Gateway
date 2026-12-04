@@ -8,7 +8,7 @@ const CONTACT_QUERY = `*[_type == "contactPage"][0]{
   contactInfo{ heading, subtext, address, phone, email, hoursLine1, hoursLine2 },
   stats[]{ value, label },
   serviceOptions,
-  map{ embedUrl, title },
+  map{ title },
   faq{ heading, subtext, items[]{ q, a } }
 }`;
 
@@ -23,15 +23,14 @@ const FALLBACK = {
   contactInfo: {
     heading: 'Contact Information',
     subtext: "We'd love to hear from you. Here's how to reach us.",
-    address: '719 New Loudon Rd\nLatham, NY 12110',
+    address: '678 Troy Schenectady Road\nLatham, NY 12110',
     phone: '(518) 555-0192',
     email: 'hello@lathamgateway.com',
     hoursLine1: 'Mon \u2013 Fri: 8am \u2013 6pm',
     hoursLine2: 'Sat: 9am \u2013 2pm',
   },
   map: {
-    embedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2934.123456789!2d-73.7600!3d42.7450!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89de0f0000000001%3A0x1!2s719+New+Loudon+Rd%2C+Latham%2C+NY+12110!5e0!3m2!1sen!2sus!4v1700000000000',
-    title: 'Lathum Gateway Location',
+    title: 'Latham Gateway Location',
   },
   faq: {
     heading: 'Frequently Asked Questions',
@@ -82,6 +81,9 @@ export default function Contact() {
   const serviceOptions = data?.serviceOptions || [];
   const map            = data?.map            ?? FALLBACK.map;
   const faq            = data?.faq            || {};
+  const mapSrc = info.address
+    ? `https://maps.google.com/maps?q=${encodeURIComponent(info.address.replace(/\n/g, ', '))}&z=15&output=embed`
+    : null;
 
   function handleChange(e) {
     setForm(f => ({ ...f, [e.target.name]: e.target.value }));
@@ -272,12 +274,12 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* ── Map (CMS embed URL) ──────────────────────────── */}
-          {map.embedUrl && (
+          {/* ── Map (built from the contact address so the two never disagree) ── */}
+          {mapSrc && (
             <div className="mt-8 overflow-hidden rounded-[28px] border border-[#d8e7e4] shadow-[0_10px_30px_rgba(17,75,83,0.05)]">
               <iframe
-                title={map.title || 'Lathum Gateway Location'}
-                src={map.embedUrl}
+                title={map.title || 'Latham Gateway Location'}
+                src={mapSrc}
                 width="100%"
                 height="360"
                 style={{ border: 0, display: 'block' }}

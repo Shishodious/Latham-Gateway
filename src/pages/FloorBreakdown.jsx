@@ -473,7 +473,7 @@ export default function FloorBreakdown() {
             <div className="mx-auto max-w-[1220px]">
               <div className="mb-8 flex items-end justify-between">
                 <h3 className="text-[1.6rem] font-medium tracking-tight text-brand-text-main">
-                  {gallery.heading || 'Inside'} <span className="text-brand-teal">{gallery.headingAccent || 'Lathum Gateway'}</span>
+                  {gallery.heading || 'Inside'} <span className="text-brand-teal">{gallery.headingAccent || 'Latham Gateway'}</span>
                 </h3>
                 <Link to={gallery.tourHref || '/contact'} className="text-[0.85rem] font-semibold text-brand-teal hover:underline flex items-center gap-1">
                   {gallery.tourLabel || 'Book a tour'} <ArrowRight size={13} />

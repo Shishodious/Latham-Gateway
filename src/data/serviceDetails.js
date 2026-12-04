@@ -14,7 +14,7 @@ export const SERVICE_DETAILS = {
   'family-practice':
     'Our family practice is your first stop for everyday health, for every member of the household. From newborn check-ups and school physicals to managing long-term conditions like blood pressure, diabetes and cholesterol, our providers get to know you over time, so care feels continuous rather than rushed. Visits cover preventive screenings, sick appointments, routine lab work and referrals to specialists when you need them, all coordinated from one place so your history is always in view.',
 
-  gastroentero:
+  gastroenterology:
     'Our gastroenterology service looks after the digestive system, from the stomach and intestines to the liver and pancreas. Whether you are dealing with ongoing heartburn, bloating, abdominal pain, changes in bowel habits or a condition such as IBS, Crohn\'s disease or reflux, our team starts with a careful consultation and modern diagnostics to find the cause. From there we build a treatment plan that may combine medication, nutrition guidance and follow-up monitoring, along with preventive screenings that help keep you well over the long term.',
 
   'iv-hydration-therapy':

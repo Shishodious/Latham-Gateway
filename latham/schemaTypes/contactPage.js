@@ -70,7 +70,7 @@ export default {
           name: 'title',
           title: 'Map Title (for accessibility)',
           type: 'string',
-          // e.g. "Lathium Gateway Location"
+          // e.g. "Latham Gateway Location"
         },
       ],
     },

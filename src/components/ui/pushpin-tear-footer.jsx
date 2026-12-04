@@ -216,7 +216,7 @@ const CSS =
   '@media (prefers-reduced-motion: reduce){.tpf *,.tpf *::before,.tpf *::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}';
 
 export default function PushpinTearFooter({
-  name = 'Lathum Gateway',
+  name = 'Latham Gateway',
   logo = null,
   logoHref = '/',
   address = null,
