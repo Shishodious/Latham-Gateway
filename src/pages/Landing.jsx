@@ -6,6 +6,7 @@ import {
 import { Link } from 'react-router-dom';
 import { client, urlFor } from '../sanityClient';
 import { BlurImage } from '../components/BlurImage';
+import { HeroTrace } from '../components/HeroTrace';
 import { LOCAL_BLURHASH } from '../imagePlaceholders';
 
 // Map icon name strings (stored in Sanity) to lucide-react components
@@ -94,13 +95,16 @@ export default function Landing() {
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-end pl-4 md:pl-8 pr-[5%] pb-9 overflow-hidden mb-20">
-        <BlurImage
-          src={hero.backgroundImage ? urlFor(hero.backgroundImage).width(1920).url() : '/images/IMG_4822.jpeg'}
-          lqip={hero.bgLqip}
-          hash={hero.backgroundImage ? undefined : LOCAL_BLURHASH['/images/IMG_4822.jpeg']}
-          fill
-        />
-        <div className="relative z-10 w-full flex justify-center sm:justify-start">
+        {/* The line-art trace matches the local photo, so it only plays when no CMS image overrides it */}
+        <HeroTrace imageSrc="/images/IMG_4822.jpeg" enabled={!hero.backgroundImage}>
+          <BlurImage
+            src={hero.backgroundImage ? urlFor(hero.backgroundImage).width(1920).url() : '/images/IMG_4822.jpeg'}
+            lqip={hero.bgLqip}
+            hash={hero.backgroundImage ? undefined : LOCAL_BLURHASH['/images/IMG_4822.jpeg']}
+            fill
+          />
+        </HeroTrace>
+        <div data-intro-hide className="relative z-10 w-full flex justify-center sm:justify-start">
           <div className="bg-white/85 backdrop-blur-md border border-white/30 p-5 sm:p-6 md:p-8 lg:p-10 rounded-[20px] sm:rounded-[24px] md:rounded-[32px] max-w-[90%] sm:max-w-[85%] md:max-w-[650px] shadow-[0_8px_30px_rgb(0,0,0,0.12)] text-left">
             <h1 className="text-[1.4rem] sm:text-[1.8rem] md:text-[2.5rem] lg:text-[3.2rem] leading-[1.1] text-brand-text-main mb-3 sm:mb-4 font-medium tracking-tight">
               {hero.heading || 'The Radiant Sanctuary for Healing'}

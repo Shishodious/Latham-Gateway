@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Landing from './pages/Landing';
 import Services from './pages/Services';
+import ServiceDetail from './pages/ServiceDetail';
 import FloorBreakdown from './pages/FloorBreakdown';
 import Rentals from './pages/Rentals';
 import Contact from './pages/Contact';
@@ -45,6 +46,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/services" element={<Services />} />
+        <Route path="/services/:slug" element={<ServiceDetail />} />
         <Route path="/floor-breakdown" element={<FloorBreakdown />} />
         <Route path="/rentals" element={<Rentals />} />
         <Route path="/contact" element={<Contact />} />

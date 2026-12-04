@@ -1,0 +1,82 @@
+.hero-trace {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 45%, #f7faf9 0%, #e9f0ef 100%);
+}
+
+.hero-trace__photo {
+  position: absolute;
+  inset: 0;
+}
+
+/* Photo hidden while drawing, then washes in over the whole frame: pale and grey at first,
+   so the pen lines still read, then comes up to full colour.
+   No transforms here, so the photo never drifts off the outline. */
+.hero-trace--draw .hero-trace__photo {
+  opacity: 0;
+}
+.hero-trace--reveal .hero-trace__photo {
+  animation: hero-trace-develop var(--reveal-ms) ease-in-out both;
+}
+
+.hero-trace__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hero-trace__lines path {
+  fill: none;
+  stroke: #026362;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hero-trace-draw var(--stroke-ms, 450ms) cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+/* Once the photo arrives, the pen lines glow white briefly then dissolve into it */
+.hero-trace--reveal .hero-trace__lines {
+  animation: hero-trace-lines-out var(--reveal-ms) ease-in-out forwards;
+}
+
+@keyframes hero-trace-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes hero-trace-develop {
+  0%   { opacity: 0;    filter: saturate(0.1) brightness(1.2) contrast(0.85); }
+  45%  { opacity: 0.9;  filter: saturate(0.35) brightness(1.08) contrast(0.95); }
+  80%  { opacity: 1;    filter: saturate(0.9) brightness(1.01); }
+  100% { opacity: 1;    filter: none; }
+}
+
+/* Pen lines hold while the photo washes in, then dissolve into it */
+@keyframes hero-trace-lines-out {
+  0%   { opacity: 1; }
+  45%  { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+/* Site-loader behaviour: everything marked data-intro-hide waits for the photo */
+[data-intro-hide] {
+  transition: opacity 350ms cubic-bezier(0.22, 1, 0.36, 1), transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.intro-active [data-intro-hide] {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+html.intro-active [data-intro-hide="top"] {
+  transform: translateY(-14px);
+}
+html.intro-active body {
+  overflow: hidden;
+}
