@@ -1,6 +1,6 @@
 // The three sites that share the Latham Gateway building. Keep this list identical in
 // Latham-Gateway, latham-senior-community and Kiki-Lazer: each footer links to the other two,
-// and each site's structured data points at the building and its neighbours.
+// each logo lives at public/family/ in every repo, and each site's structured data points at the building and its neighbours.
 // When a site moves to a custom domain, change its url here, in all three repos.
 export const FAMILY_BUILDING = {
   name: "Latham Gateway",
@@ -19,7 +19,9 @@ export const FAMILY_SITES = [
     blurb: "Family practice, specialists, dental and wellness care under one roof.",
     url: "https://latham-gateway.vercel.app",
     accent: "#0d4f4e",
-    monogram: "LG",
+    logo: "/family/latham-gateway.svg",
+    logoWide: false, // a mark only: the name is set beside it
+    tint: "#e6f0f0",
   },
   {
     id: "senior",
@@ -28,7 +30,9 @@ export const FAMILY_SITES = [
     blurb: "A daytime home where seniors connect, relax and enjoy good company.",
     url: "https://latham-senior-community-senior-community-center.up.railway.app",
     accent: "#2a62d6",
-    monogram: "LS",
+    logo: "/family/latham-senior-community.png",
+    logoWide: true, // the wordmark already spells the name
+    tint: "#e9eefb",
   },
   {
     id: "kiki",
@@ -37,7 +41,9 @@ export const FAMILY_SITES = [
     blurb: "Laser hair reduction, skin rejuvenation and calm, private care.",
     url: "https://kiki-lazer.vercel.app",
     accent: "#5b2a91",
-    monogram: "K",
+    logo: "/family/kiki-laser-spa.png",
+    logoWide: false,
+    tint: "#f3ecf8",
   },
 ];
 
