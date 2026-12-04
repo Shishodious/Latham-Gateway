@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ShieldPlus } from 'lucide-react';
 import PushpinTearFooter from './ui/pushpin-tear-footer';
+import FamilyLinks from './FamilyLinks';
 import trace from '../data/heroTrace.json';
 import { client } from '../sanityClient';
 
@@ -13,7 +14,7 @@ const FOOTER_QUERY = `*[_type == "footerSection"][0]{
 // ─── Fallback (renders instantly — no flash) ──────────────────────────────────
 const FALLBACK = {
   cta: {
-    heading:      'Rent Space at Lathum Gateway',
+    heading:      'Rent Space at Latham Gateway',
     subtext:      'Join our collaborative healthcare community. Premium, adaptable spaces on the top floor are available for specialized practitioners looking to grow their practice.',
     inquireLabel: 'Inquire About Space',
     inquireHref:  '/rentals#inquiry',
@@ -26,7 +27,7 @@ const FALLBACK = {
     { label: 'Our Floors',   href: '/floor-breakdown'   },
     { label: 'Contact',      href: '/contact'           },
   ],
-  copyrightText: '© 2026 Lathum Gateway. All Rights Reserved.',
+  copyrightText: '© 2026 Latham Gateway. All Rights Reserved.',
 };
 
 /** The hero's building sketch, printed on the paper under the torn sheet. */
@@ -60,10 +61,12 @@ export default function Footer() {
   const find = (href, label) => navLinks.find((l) => l.href === href) || { label, href };
 
   return (
+    <>
+    <FamilyLinks />
     <PushpinTearFooter
-      name="Lathum Gateway"
+      name="Latham Gateway"
       logo={<ShieldPlus size={22} strokeWidth={2} className="fill-white/20" />}
-      address={{ label: '719 New Loudon Rd, Latham, NY', href: 'https://www.google.com/maps/search/?api=1&query=719+New+Loudon+Rd+Latham+NY+12110' }}
+      address={{ label: '678 Troy Schenectady Road, Latham, NY', href: 'https://www.google.com/maps/search/?api=1&query=678+Troy+Schenectady+Road+Latham+NY+12110' }}
       email="hello@lathamgateway.com"
       cta={{
         status: 'Top-floor suites available',
@@ -103,5 +106,6 @@ export default function Footer() {
       pinColor="#b44f19"
       seed={11}
     />
+    </>
   );
 }

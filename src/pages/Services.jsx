@@ -57,12 +57,12 @@ const FALLBACK_HERO = {
   badge: 'Complete Care Services',
   headingLine1: 'Comprehensive',
   headingLine2: 'Wellness Center',
-  subtext: 'Experience a new standard of healthcare. At Lathum Gateway, we blend advanced clinical expertise with a serene, patient-first environment to support your complete well-being.',
+  subtext: 'Experience a new standard of healthcare. At Latham Gateway, we blend advanced clinical expertise with a serene, patient-first environment to support your complete well-being.',
 };
 
 const FALLBACK_CTA = {
   heading: 'Ready to prioritize your health?',
-  subtext: 'Schedule an appointment today and experience the Lathum Gateway difference through thoughtful care, elevated service, and a calm, welcoming environment.',
+  subtext: 'Schedule an appointment today and experience the Latham Gateway difference through thoughtful care, elevated service, and a calm, welcoming environment.',
   primaryLabel: 'Book Appointment',
   primaryHref: '/contact',
   secondaryLabel: 'Contact Us',
