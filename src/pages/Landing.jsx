@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom';
 import { client, urlFor } from '../sanityClient';
 import { BlurImage } from '../components/BlurImage';
 import { HeroTrace } from '../components/HeroTrace';
+import RecordsLinks from '../components/RecordsLinks';
 import { LOCAL_BLURHASH } from '../imagePlaceholders';
 
 // Map icon name strings (stored in Sanity) to lucide-react components
@@ -171,6 +172,8 @@ export default function Landing() {
           )}
         </div>
       </section>
+
+      <RecordsLinks />
 
       {/* Comprehensive Care Section */}
       <section className="bg-brand-bg-section mx-auto max-w-[1200px] rounded-[32px] p-10 md:p-14 mb-20 md:mx-auto mx-[5%]" id="services">

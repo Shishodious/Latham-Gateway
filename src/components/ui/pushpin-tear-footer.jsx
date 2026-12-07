@@ -5,13 +5,13 @@ import { Link } from 'react-router-dom';
  * Pushpin Tear Footer — the footer as a torn poster.
  *
  * A teal sheet carries the call to action, link columns and contact chrome. Its
- * bottom has been ripped away around a glossy pushpin, and underneath, on the
- * paper, sits `paperArt` (here: a line drawing of the building) plus the legal row.
+ * bottom has been ripped away, and underneath, on the paper, sits `paperArt`
+ * (here: a line drawing of the building) plus the legal row.
  *
- * When it scrolls in, the chrome assembles, the pin drops and stabs, and the sheet
- * rips from the pin outwards with curled flaps. Click the pin to re-rip a new edge.
+ * When it scrolls in, the chrome assembles and the sheet rips from the middle
+ * outwards with curled flaps.
  *
- * Ported to JSX from a TSX original; the tear, flaps, grain and pin are SVG/canvas
+ * Ported to JSX from a TSX original; the tear, flaps and grain are SVG/canvas
  * built from numbers, with no dependencies.
  */
 
@@ -36,55 +36,6 @@ function Icon({ name }) {
     case 'pin': return svg(<><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" /></>);
     default: return null;
   }
-}
-
-/** The pushpin: glossy domed cap, waisted neck, flange, steel needle. Shaded from `base`. */
-function Pin({ base, id }) {
-  const hi = mixHex(base, '#ffffff', 0.55);
-  const mid = base;
-  const lo = mixHex(base, '#000000', 0.42);
-  const deep = mixHex(base, '#000000', 0.66);
-  const side = (gid) => (
-    <linearGradient id={gid} x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stopColor={lo} />
-      <stop offset=".24" stopColor={mid} />
-      <stop offset=".4" stopColor={hi} />
-      <stop offset=".58" stopColor={mid} />
-      <stop offset="1" stopColor={deep} />
-    </linearGradient>
-  );
-  return (
-    <svg viewBox="0 0 100 200" className="tpf-pin-svg" aria-hidden="true">
-      <defs>
-        {side(id + 's')}
-        <radialGradient id={id + 't'} cx=".38" cy=".3" r=".8">
-          <stop offset="0" stopColor={hi} />
-          <stop offset=".55" stopColor={mid} />
-          <stop offset="1" stopColor={lo} />
-        </radialGradient>
-        <linearGradient id={id + 'n'} x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#5b616b" />
-          <stop offset=".4" stopColor="#f4f5f7" />
-          <stop offset=".7" stopColor="#a3a9b2" />
-          <stop offset="1" stopColor="#4a4f57" />
-        </linearGradient>
-        <filter id={id + 'b'} x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="1.4" />
-        </filter>
-      </defs>
-      <path d="M48.3 112h3.4l-.7 76-1 4-1-4z" fill={'url(#' + id + 'n)'} />
-      <ellipse cx="50" cy="191.5" rx="3.2" ry="1.1" fill="#0b2a2a" opacity=".35" />
-      <path d="M28 103v6.5a22 7 0 0 0 44 0V103z" fill={'url(#' + id + 's)'} />
-      <ellipse cx="50" cy="103" rx="22" ry="7" fill={'url(#' + id + 't)'} />
-      <path d="M41.5 38c1.6 16 4.6 26 3 36-1.8 10-13 19-14.6 29h40.2c-1.6-10-12.8-19-14.6-29-1.6-10 1.4-20 3-36z" fill={'url(#' + id + 's)'} />
-      <path d="M16 22v14a34 13 0 0 0 68 0V22z" fill={'url(#' + id + 's)'} />
-      <ellipse cx="50" cy="22" rx="34" ry="13" fill={'url(#' + id + 't)'} />
-      <ellipse cx="50" cy="22" rx="33" ry="12.3" fill="none" stroke="#fff" strokeOpacity=".28" strokeWidth=".8" />
-      <ellipse cx="37" cy="17.5" rx="12" ry="4" fill="#fff" opacity=".7" filter={'url(#' + id + 'b)'} />
-      <path d="M22 38c4 4.5 9.5 6.4 15 7" stroke="#fff" strokeOpacity=".35" strokeWidth="2" fill="none" strokeLinecap="round" filter={'url(#' + id + 'b)'} />
-      <path d="M45 50c.8 8 1.6 14 .8 22" stroke="#fff" strokeOpacity=".45" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-    </svg>
-  );
 }
 
 function useReducedMotion() {
@@ -120,7 +71,6 @@ const CSS =
   ':where(.tpf) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}' +
   ':where(.tpf) :focus-visible{outline:1.5px solid currentColor;outline-offset:4px;border-radius:4px}' +
   '.tpf-stage{position:absolute;left:0;top:0;max-width:none;display:block;pointer-events:none;z-index:0}' +
-  '.tpf.is-hit .tpf-sheet-g{animation:tpf-hit .32s cubic-bezier(.3,.7,.4,1)}' +
   '.tpf-sheet{fill:var(--tpf-sheet)}.tpf-paper{fill:var(--tpf-paper)}.tpf-rim{fill:var(--tpf-rim)}' +
   '.tpf-ico{width:1.3em;height:1.3em;display:block;max-width:none;flex:none}' +
   '.tpf-z{position:absolute;z-index:2}' +
@@ -176,24 +126,6 @@ const CSS =
   '.tpf-art svg{display:block;width:100%;height:100%;overflow:visible}' +
   '.tpf-art path{fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.65,0,.35,1);transition-delay:calc(600ms + var(--d,0ms))}' +
   '.tpf.s3 .tpf-art path{stroke-dashoffset:0}' +
-  // pin
-  '.tpf-pin{position:absolute;z-index:3;left:50%;top:64.5%;width:max(42px,7.5cqmin);height:max(84px,15cqmin);transform:translate(-50%,-100%);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}' +
-  '.tpf-pin:focus-visible{outline-offset:6px}' +
-  '.tpf-tilt{position:absolute;inset:0;transform-origin:50% 100%;transform:rotate(calc(5deg + var(--tilt,0deg)));transition:transform .7s var(--ease)}' +
-  '.tpf-drop,.tpf-body{position:absolute;inset:0;transform-origin:50% 100%}' +
-  '.tpf-body{transition:transform .32s var(--ease)}' +
-  '.tpf-pin-svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;overflow:visible}' +
-  '.tpf-shadow{position:absolute;right:50%;bottom:-.5%;width:150%;height:24%;transform-origin:100% 50%;transform:rotate(16deg);transition:transform .45s var(--ease),opacity .45s}' +
-  '.tpf-shadow::before,.tpf-shadow::after{content:"";position:absolute;top:50%;border-radius:50%;transform:translateY(-50%)}' +
-  '.tpf-shadow::before{right:0;width:100%;height:24%;background:linear-gradient(90deg,transparent,rgba(6,38,38,.26) 60%,rgba(6,38,38,.42));filter:blur(2px)}' +
-  '.tpf-shadow::after{left:-6%;width:60%;height:100%;background:radial-gradient(closest-side,rgba(6,38,38,.22),transparent);filter:blur(3px)}' +
-  '.tpf:not(.s2) .tpf-pin{opacity:0;pointer-events:none}' +
-  '.tpf.s2 .tpf-drop{animation:tpf-drop .62s cubic-bezier(.5,0,.75,0) both}' +
-  '.tpf.s2 .tpf-shadow{animation:tpf-shade .62s cubic-bezier(.5,0,.75,0) both}' +
-  '.tpf-pin:hover .tpf-body{transform:translateY(-3%)}' +
-  '.tpf-pin[data-pin=lift] .tpf-body{transform:translateY(-22%) rotate(-10deg);transition-duration:.3s}' +
-  '.tpf-pin[data-pin=lift] .tpf-shadow{transform:rotate(16deg) translateX(-26%) scale(1.25);opacity:.55}' +
-  '.tpf-pin[data-pin=stab] .tpf-body{animation:tpf-stab .42s cubic-bezier(.55,0,.8,.2) both}' +
   // printed on the paper
   '.tpf-foot{left:0;right:0;bottom:4.5%;display:flex;align-items:center;justify-content:space-between;gap:1.5em;padding:0 7%;font-size:max(12px,1.6cqmin)}' +
   '.tpf-credit{position:absolute;left:50%;transform:translateX(-50%);font-size:max(10px,1.3cqmin);letter-spacing:.14em;text-transform:uppercase;opacity:.6;white-space:nowrap}' +
@@ -205,13 +137,9 @@ const CSS =
   '.tpf-top{padding:0 6%}.tpf-addr span,.tpf-mail span{display:none}' +
   '.tpf-cta{top:13%;width:88cqw}.tpf-cta p{display:none}' +
   '.tpf-col{top:39%}.tpf-col.l{left:6%}.tpf-col.r{right:6%}.tpf-col li:nth-child(n+3){display:none}.tpf-big{font-size:24px}' +
-  '.tpf-art{top:66%}.tpf-pin{top:69%}' +
+  '.tpf-art{top:66%}' +
   '.tpf-foot{flex-direction:column;gap:.4em;padding:0 6%;bottom:3%}.tpf-credit{position:static;transform:none}.tpf-legal{gap:1.2em}' +
   '}' +
-  '@keyframes tpf-hit{0%{transform:translateY(0)}30%{transform:translateY(2px)}60%{transform:translateY(-.5px)}100%{transform:translateY(0)}}' +
-  '@keyframes tpf-drop{0%{transform:translateY(-62cqh) rotate(-28deg) scale(1.5);opacity:0}25%{opacity:1}80%{transform:translateY(0) rotate(3deg) scale(1)}90%{transform:scale(1.04,.95)}100%{transform:none;opacity:1}}' +
-  '@keyframes tpf-shade{0%{transform:rotate(16deg) translateX(-60%) scale(2.4);opacity:0}80%{transform:rotate(16deg);opacity:1}100%{transform:rotate(16deg);opacity:1}}' +
-  '@keyframes tpf-stab{0%{transform:translateY(-22%) rotate(-10deg)}70%{transform:translateY(1.5%) rotate(1deg)}100%{transform:none}}' +
   '@keyframes tpf-ping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(2.6);opacity:0}}' +
   '@media (prefers-reduced-motion: reduce){.tpf *,.tpf *::before,.tpf *::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}';
 
@@ -232,7 +160,6 @@ export default function PushpinTearFooter({
   sheetInk = '#ffffff',
   paperInk = '#0f5150',
   artInk,
-  pinColor = '#b44f19',
   seed = 7,
   height = '100svh',
   fontSans = 'Inter, system-ui, sans-serif',
@@ -245,14 +172,11 @@ export default function PushpinTearFooter({
   const rimRef = React.useRef(null);
   const flapRefs = React.useRef([]);
   const gradRefs = React.useRef([]);
-  const pinRef = React.useRef(null);
   const timers = React.useRef([]);
 
   const still = useReducedMotion();
   const [stage, setStage] = React.useState(0);
-  const [hit, setHit] = React.useState(false);
   const [visible, setVisible] = React.useState(false);
-  const [pin, setPin] = React.useState('idle');
   const [toast, setToast] = React.useState('');
   const [grain, setGrain] = React.useState('');
 
@@ -402,7 +326,7 @@ export default function PushpinTearFooter({
     setGrain(c.toDataURL());
   }, []);
 
-  // the opening: chrome, pin, rip
+  // the opening: chrome, rip
   React.useEffect(() => {
     if (!visible || stage > 0) return;
     const s = st.current;
@@ -415,14 +339,12 @@ export default function PushpinTearFooter({
     setStage(1);
     later(() => setStage(2), 640);
     later(() => {
-      setHit(true);
       setStage(3);
       s.mode = 'intro';
       s.t0 = performance.now();
       s.dur = 1550;
       kick();
     }, 1140);
-    later(() => setHit(false), 1480);
   }, [visible, stage, still, kick]);
 
   React.useEffect(() => {
@@ -438,48 +360,12 @@ export default function PushpinTearFooter({
     const r = el.getBoundingClientRect();
     s.px = e.clientX - r.left;
     s.py = e.clientY - r.top;
-    const tilt = Math.max(-9, Math.min(9, (s.px / r.width - 0.5) * 18));
-    pinRef.current?.style.setProperty('--tilt', tilt.toFixed(2) + 'deg');
     kick();
   };
   const onPointerLeave = () => {
     const s = st.current;
     s.px = s.py = -1e4;
-    pinRef.current?.style.setProperty('--tilt', '0deg');
     kick();
-  };
-
-  const repin = () => {
-    const s = st.current;
-    if (s.busy || stage < 3) return;
-    const next = s.seed + 1;
-    const swap = () => {
-      s.seed = next;
-      s.prev = s.tear;
-      s.from = s.ys.length ? s.ys : s.tear.ys;
-      s.tear = makeTear(next);
-    };
-    if (still) {
-      swap();
-      s.prev = null;
-      s.mode = 'rest';
-      kick();
-      return;
-    }
-    s.busy = true;
-    setPin('lift');
-    later(() => {
-      swap();
-      s.mode = 'morph';
-      s.t0 = performance.now();
-      s.dur = 1150;
-      kick();
-    }, 300);
-    later(() => setPin('stab'), 1280);
-    later(() => {
-      setPin('idle');
-      s.busy = false;
-    }, 1720);
   };
 
   const flash = (msg) => {
@@ -508,7 +394,7 @@ export default function PushpinTearFooter({
 
   const cols = columns.slice(0, 2);
   const H = (i) => ({ '--i': i });
-  const cls = ['tpf', stage >= 1 && 's1', stage >= 2 && 's2', stage >= 3 && 's3', hit && 'is-hit', className].filter(Boolean).join(' ');
+  const cls = ['tpf', stage >= 1 && 's1', stage >= 2 && 's2', stage >= 3 && 's3', className].filter(Boolean).join(' ');
 
   return (
     <footer ref={rootRef} className={cls} style={vars} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
@@ -635,18 +521,6 @@ export default function PushpinTearFooter({
           {c.cta && <A href={c.cta.href} className="tpf-big">{c.cta.label}</A>}
         </nav>
       ))}
-
-      {/* ---- the pin ---- */}
-      <button ref={pinRef} type="button" className="tpf-pin" data-pin={pin} onClick={repin} aria-label="Re-pin: tear a new edge" title="Pull the pin">
-        <span className="tpf-shadow" aria-hidden="true" />
-        <span className="tpf-tilt">
-          <span className="tpf-drop">
-            <span className="tpf-body">
-              <Pin base={isHex(pinColor) ? pinColor : '#b44f19'} id={uid + 'p'} />
-            </span>
-          </span>
-        </span>
-      </button>
 
       <div className="tpf-z tpf-foot tpf-ink">
         <span className="tpf-p" style={H(3)}>{copyright}</span>

@@ -83,7 +83,7 @@ export default function Footer() {
             { label: 'Patient Portal', href: '/patient' },
             find('/floor-breakdown', 'Our Floors'),
           ],
-          cta: { label: 'visit.', href: '/services' },
+          cta: { label: 'services.', href: '/services' },
         },
         {
           title: 'Space',
@@ -103,7 +103,6 @@ export default function Footer() {
       paper="#eef3f2"
       paperInk="#0f5150"
       artInk="#026362"
-      pinColor="#b44f19"
       seed={11}
     />
     </>
